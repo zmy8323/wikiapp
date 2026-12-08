@@ -1,0 +1,76 @@
+<!--
+  Student Name : Zhuang Mingyu
+  Student ID   : S1580570
+  Unit         : BIT235 - Object Oriented Programming (Java OOP)
+  Assessment   : Assessment 2 - Part A (Wiki Administrator Login and User Authentication)
+  File         : login.html (login screen - the View)
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Login</title>
+    <!-- th:href keeps the link correct even if the application context path changes -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<!-- Login card: the whole screen is one form, because the form is the only content -->
+<main class="login-shell">
+    <section class="login-card">
+
+        <!-- Brand block -->
+        <div class="brand">
+            <div class="brand-logo">W</div>
+            <h1 class="brand-name">Wiki</h1>
+            <p class="brand-tagline">The beginning of Web Apps Development</p>
+        </div>
+
+        <!--
+          th:action   -> the URL the form posts to (/login, handled by LoginController.handleLogin)
+          th:object   -> the User object the controller put in the model, needed by *{...}
+          method=post -> credentials travel in the request body, not in the address bar
+        -->
+        <form th:action="@{/login}" th:object="${user}" method="post" id="loginForm">
+
+            <!-- Username field -->
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" th:field="*{username}"
+                       placeholder="Enter your username" autocomplete="username" required>
+            </div>
+
+            <!-- Password field, with a show/hide button handled by login.js -->
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" th:field="*{password}"
+                           placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" class="pw-toggle" id="pwToggle"
+                            aria-label="Show or hide password">&#128065;</button>
+                </div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
+
+            <!-- Error message: only rendered when the controller added "errorMessage" to the model -->
+            <div class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}">
+                Invalid username or password
+            </div>
+        </form>
+
+        <!-- Assessment helper: the hard coded account is shown so the marker can log in during the demo -->
+        <div class="hint-box">
+            <p class="hint-title">Assessment demo account</p>
+            <p><code>mingyu</code> / <code>123</code></p>
+        </div>
+
+    </section>
+</main>
+
+<!-- Small behaviour file: password visibility toggle and button feedback -->
+<script th:src="@{/js/login.js}" src="/js/login.js"></script>
+</body>
+</html>

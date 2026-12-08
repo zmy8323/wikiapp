@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Student Name : Zhuang Mingyu
+  Student ID   : S1580570
+  Unit         : BIT235 - Object Oriented Programming (Java OOP)
+  Assessment   : Assessment 2 - Part A (Wiki Administrator Login and User Authentication)
+  File         : pom.xml - Maven build file (project identity, dependencies and plugins)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Inherit dependency versions and plugin configuration from Spring Boot -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.0.9</version>
+		<relativePath/> <!-- resolve the parent from the Maven repository -->
+	</parent>
+
+	<!-- Project identity, matching the package name com.bit235.wikiapp -->
+	<groupId>com.bit235</groupId>
+	<artifactId>wikiapp</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>wikiapp</name>
+	<description>BIT235 Assessment 2 Part A - Wiki administrator login and user authentication</description>
+
+	<properties>
+		<!-- Compile and run on Java 21 -->
+		<java.version>21</java.version>
+	</properties>
+
+	<dependencies>
+		<!-- Thymeleaf: server side template engine, renders the HTML views (the V in MVC) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+
+		<!-- Spring MVC + embedded Tomcat: the web layer that routes requests to controllers -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<!-- DevTools: automatic restart while developing (runtime only, not needed in production) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Test libraries: JUnit 5 plus Spring Boot test support -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Enables "mvnw spring-boot:run" and builds an executable jar -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

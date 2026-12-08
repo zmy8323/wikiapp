@@ -1,0 +1,268 @@
+/*
+  Student Name : Zhuang Mingyu
+  Student ID   : S1580570
+  Unit         : BIT235 - Object Oriented Programming (Java OOP)
+  Assessment   : Assessment 2 - Part A (Wiki Administrator Login and User Authentication)
+  File         : style.css (styling for the login and welcome pages)
+
+  Layout idea: a gradient background with two soft circles, and a white rounded card
+  in the middle that holds the login form (or the welcome message).
+*/
+
+/* Remove default spacing and use one font family everywhere */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;                 /* padding and border count inside the width */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Full screen gradient background, content centred with flexbox */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;                    /* vertical centring */
+    justify-content: center;                /* horizontal centring */
+    padding: 24px;
+    position: relative;
+    overflow: hidden;                       /* hides the part of the circles that leaves the screen */
+}
+
+/* Decorative translucent circles drawn with pseudo elements (no extra HTML needed) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.12;
+    pointer-events: none;                   /* the decoration must never block a click */
+}
+
+body::before {
+    width: 520px;
+    height: 520px;
+    top: -170px;
+    left: -170px;
+}
+
+body::after {
+    width: 420px;
+    height: 420px;
+    bottom: -140px;
+    right: -120px;
+}
+
+/* Wrapper that keeps the card at a readable width on large screens */
+.login-shell {
+    width: 100%;
+    max-width: 420px;
+    z-index: 1;                             /* above the decorative circles */
+}
+
+/* The white card */
+.login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 36px 34px 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+    animation: card-in 0.5s ease-out;       /* small entrance animation */
+}
+
+/* Entrance animation: fade in while sliding up */
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Brand block at the top of the card */
+.brand {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+/* Purple square with the letter W */
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(102, 126, 234, 0.38);
+}
+
+.brand-name {
+    font-size: 26px;
+    color: #2d3748;
+    letter-spacing: -0.4px;
+}
+
+.brand-tagline {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #718096;
+}
+
+/* One input row: label above input */
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+/* Text and password boxes */
+.field input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f7fafc;
+    font-size: 15px;
+    color: #2d3748;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+/* Focus state, so the user can see which box is active */
+.field input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.16);
+}
+
+/* Wrapper needed to place the eye button inside the password box */
+.password-wrap {
+    position: relative;
+}
+
+/* Show/hide password button */
+.pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0.55;
+}
+
+.pw-toggle:hover {
+    opacity: 1;
+}
+
+/* Main gradient button */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(102, 126, 234, 0.45);
+}
+
+/* Error banner rendered by Thymeleaf when the credentials are rejected */
+.alert-error {
+    margin-top: 16px;
+    padding: 11px 14px;
+    background: #fff5f5;
+    border: 1px solid #fc8181;
+    border-radius: 8px;
+    color: #c53030;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Small grey box listing the demo credentials */
+.hint-box {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #718096;
+}
+
+.hint-title {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.hint-box code {
+    display: inline-block;
+    margin: 3px;
+    padding: 4px 9px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    color: #4a5568;
+}
+
+/* Welcome page card */
+.home-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 46px 36px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+    animation: card-in 0.5s ease-out;
+}
+
+.home-title {
+    font-size: 27px;
+    color: #2d3748;
+    margin-bottom: 14px;
+}
+
+.home-text {
+    font-size: 15px;
+    color: #718096;
+    margin-bottom: 26px;
+}
+
+/* The logout link is styled like the gradient button */
+.btn-link {
+    display: inline-block;
+    width: auto;
+    padding: 12px 32px;
+    text-decoration: none;
+}
+
+/* Narrow screens: less padding so the card still fits */
+@media (max-width: 480px) {
+    .login-card,
+    .home-card {
+        padding: 28px 20px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+}
